@@ -348,7 +348,7 @@
           const card = document.createElement("div");
           card.className = "repo-card";
           card.innerHTML = `
-            <h3 class="text-center"><a href="${repo.html_url}" target="_blank">${repo.name}</a></h3>
+            <h3 class="text-center"><a href="https://github.com/${username}/${repo.name}" target="_blank">${repo.name}</a></h3>
             <p>${repo.description_fa ? repo.description_fa : "بدون توضیحات"}</p>
             <div class="repo-meta ltr text-center">
               ⭐ ${repo.stars} | 🍴 ${repo.forks}${git_repo ? ` | 🕓 ${new Date(git_repo.updated_at).toLocaleDateString('fa-IR')}` : ""}

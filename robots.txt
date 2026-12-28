@@ -1,0 +1,14 @@
+# Persian Caesar — robots.txt (modern SEO 2026)
+User-agent: *
+Allow: /
+Sitemap: https://persiancaesar.ir/sitemap.xml
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /

@@ -82,7 +82,8 @@ const CORE_TEAM = [
     {
         name: "Sobhan-SRZA",
         displayName: "Sobhan Rasoulzadeh Asl",
-        role: "Founder & Lead Developer",
+        teamRole: "Founder",
+        jobTitle: "Lead Developer",
         bio: "Software developer focused on backend systems, web applications, APIs, bots, and open-source projects. Founder of Persian Caesar.",
         github: "Sobhan-SRZA",
         website: "https://srza.ir"
@@ -90,7 +91,8 @@ const CORE_TEAM = [
     {
         name: "Ali Taghizadeh",
         displayName: "Ali Taghizadeh",
-        role: "Frontend Developer",
+        teamRole: "Core Member",
+        jobTitle: "Frontend Developer",
         bio: "Core team member specializing in frontend development, responsive interfaces, and modern web experiences.",
         github: "Ali-Taghizadeeh",
         website: "https://ali-taghizadeh.ir/"
@@ -98,7 +100,8 @@ const CORE_TEAM = [
     {
         name: "Zahra Salmanzadeh",
         displayName: "Zahra Salmanzadeh",
-        role: "Frontend Developer",
+        teamRole: "Core Member",
+        jobTitle: "Frontend Developer",
         bio: "Core team member specializing in frontend development, UI implementation, and user-facing product work.",
         github: "smzzahra099-maker",
         website: null
@@ -197,12 +200,19 @@ function createProjectCard(project, repo) {
 
 async function loadProjects() {
     try {
-        const results = await Promise.allSettled(
-            FEATURED_PROJECTS.map(async (project) => {
-                const repo = await githubFetch(`/repos/${project.owner}/${project.name}`);
-                return { project, repo };
-            })
-        );
+        // Load in small batches to avoid unauthenticated GitHub rate limits.
+        const results = [];
+        const batchSize = 4;
+        for (let i = 0; i < FEATURED_PROJECTS.length; i += batchSize) {
+            const batch = FEATURED_PROJECTS.slice(i, i + batchSize);
+            const batchResults = await Promise.allSettled(
+                batch.map(async (project) => {
+                    const repo = await githubFetch(`/repos/${project.owner}/${project.name}`);
+                    return { project, repo };
+                })
+            );
+            results.push(...batchResults);
+        }
 
         projectsContainer.replaceChildren();
         let displayed = 0;
@@ -227,23 +237,44 @@ async function loadProjects() {
 }
 
 async function loadOrganizationStats() {
+    const setStat = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    };
+
     try {
-        const repos = await githubFetch(
-            `/orgs/${ORGANIZATION}/repos?per_page=100&sort=updated&type=public`
+        // Prefer a single org payload for repo count, then sum stars/forks from public repos.
+        const [org, repos] = await Promise.all([
+            githubFetch(`/orgs/${ORGANIZATION}`),
+            githubFetch(`/orgs/${ORGANIZATION}/repos?per_page=100&sort=updated&type=public`)
+        ]);
+
+        const publicRepos = Array.isArray(repos)
+            ? repos.filter((repo) => !repo.fork && !repo.private)
+            : [];
+
+        const totalStars = publicRepos.reduce(
+            (sum, repo) => sum + (repo.stargazers_count || 0),
+            0
+        );
+        const totalForks = publicRepos.reduce(
+            (sum, repo) => sum + (repo.forks_count || 0),
+            0
         );
 
-        const publicRepos = repos.filter((repo) => !repo.fork);
-        const totalStars = publicRepos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-        const totalForks = publicRepos.reduce((sum, repo) => sum + repo.forks_count, 0);
+        const repoCount =
+            typeof org.public_repos === "number"
+                ? org.public_repos
+                : publicRepos.length;
 
-        document.getElementById("repo-count").textContent = formatNumber(publicRepos.length);
-        document.getElementById("total-stars").textContent = formatNumber(totalStars);
-        document.getElementById("total-forks").textContent = formatNumber(totalForks);
+        setStat("repo-count", formatNumber(repoCount));
+        setStat("total-stars", formatNumber(totalStars));
+        setStat("total-forks", formatNumber(totalForks));
     } catch (error) {
         console.error("Statistics loading failed:", error);
-        document.getElementById("repo-count").textContent = "—";
-        document.getElementById("total-stars").textContent = "—";
-        document.getElementById("total-forks").textContent = "—";
+        setStat("repo-count", "—");
+        setStat("total-stars", "—");
+        setStat("total-forks", "—");
     }
 }
 
@@ -277,7 +308,11 @@ function buildMemberCard(member) {
 
     const role = document.createElement("div");
     role.className = "role";
-    role.textContent = member.role;
+    if (member.teamRole && member.jobTitle) {
+        role.innerHTML = `<span class="team-role">${member.teamRole}</span><span class="role-sep">·</span><span class="job-title">${member.jobTitle}</span>`;
+    } else {
+        role.textContent = member.role || member.jobTitle || "Team Member";
+    }
 
     const bio = document.createElement("p");
     bio.textContent = member.bio;
@@ -373,7 +408,8 @@ async function loadTeam() {
                 buildMemberCard({
                     name: user.login,
                     displayName: user.name || user.login,
-                    role: "GitHub Organization Member",
+                    teamRole: "Org Member",
+                    jobTitle: "Contributor",
                     bio:
                         user.bio ||
                         "Contributor listed on the Persian Caesar GitHub organization.",

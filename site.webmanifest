@@ -1,0 +1,11 @@
+{
+  "name": "Persian Caesar",
+  "short_name": "PersianCaesar",
+  "description": "Independent Iranian software team — open-source bots, APIs, TypeScript packages & client projects since 2021. Core team: Sobhan-SRZA, Ali Taghizadeh, Zahra Salmanzadeh (joined 2026).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "lang": "en",
+  "icons": [{"src": "/assets/favicon.ico", "sizes": "any", "type": "image/x-icon"}]
+}

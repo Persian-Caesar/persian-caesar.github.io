@@ -734,66 +734,11 @@ async function loadTeam() {
 
     teamContainer.replaceChildren();
 
+    // Only render the three core members. Do not load other public GitHub org members.
     const coreResolved = await Promise.all(CORE_TEAM.map(resolveCoreMember));
     coreResolved.forEach((member) => {
         teamContainer.appendChild(buildMemberCard(member));
     });
-
-    try {
-        const publicMembers = await githubFetch(
-            `/orgs/${ORGANIZATION}/public_members?per_page=100`
-        );
-
-        if (!Array.isArray(publicMembers) || !publicMembers.length) return;
-
-        const coreLogins = new Set(
-            CORE_TEAM.map((m) => normalizeGithubLogin(m.github))
-                .filter(Boolean)
-                .map((l) => l.toLowerCase())
-        );
-
-        const extra = publicMembers.filter(
-            (user) => !coreLogins.has(user.login.toLowerCase())
-        );
-
-        const profiles = await Promise.all(
-            extra.map(async (member) => {
-                const profile = await githubFetch(
-                    `/users/${encodeURIComponent(member.login)}`
-                );
-                return (
-                    profile || {
-                        login: member.login,
-                        name: member.login,
-                        avatar_url: member.avatar_url || `https://github.com/${member.login}.png`,
-                        html_url: member.html_url || `https://github.com/${member.login}`,
-                        blog: "",
-                        bio: ""
-                    }
-                );
-            })
-        );
-
-        profiles.forEach((user) => {
-            if (!user) return;
-            teamContainer.appendChild(
-                buildMemberCard({
-                    name: user.login,
-                    displayName: user.name || user.login,
-                    teamRole: "Org Member",
-                    jobTitle: "Contributor",
-                    bio:
-                        user.bio ||
-                        "Contributor listed on the Persian Caesar GitHub organization.",
-                    avatar: user.avatar_url,
-                    githubUrl: user.html_url,
-                    website: user.blog && user.blog.trim() ? user.blog.trim() : null
-                })
-            );
-        });
-    } catch (error) {
-        console.error("Public members loading failed:", error);
-    }
 }
 
 function loadClientProjects() {

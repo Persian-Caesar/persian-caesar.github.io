@@ -1,0 +1,4 @@
+Contact: https://github.com/Persian-Caesar
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, fa
+Canonical: https://persiancaesar.ir/security.txt

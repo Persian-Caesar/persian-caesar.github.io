@@ -1,369 +1,1658 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
 
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Persian Caesar Team | تیم ایرانی توسعه‌دهنده پروژه‌های متن‌باز و ربات‌های دیسکورد">
-  <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
-  <title>Persian Caesar Team</title>
-  <style>
-    /* --- Import Google Fonts (Vazirmatn for Persian) --- */
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap');
 
-    /* --- CSS Variables (Theme Colors) --- */
+  <!-- Primary SEO -->
+  <title>Persian Caesar | Independent Software Development Team</title>
+  <meta name="description" content="Persian Caesar is an independent software development team building open-source software, Discord and Telegram bots, developer tools, APIs, and modern web applications.">
+  <meta name="keywords" content="Persian Caesar, Persian Caesar Team, software development, open source, Discord bots, Telegram bots, Node.js, TypeScript, JavaScript, React, APIs, Iranian developers">
+  <meta name="author" content="Persian Caesar Team">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#101010">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://persian-caesar.github.io/">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Persian Caesar">
+  <meta property="og:title" content="Persian Caesar | Building Software Beyond Boundaries">
+  <meta property="og:description" content="An independent software development team focused on open-source projects, bots, APIs, automation, and modern web technologies.">
+  <meta property="og:url" content="https://persian-caesar.github.io/">
+  <meta property="og:image" content="https://persian-caesar.github.io/assets/og-image.png">
+  <meta property="og:image:alt" content="Persian Caesar Software Development Team">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Persian Caesar | Software Development Team">
+  <meta name="twitter:description" content="Building open-source software, bots, APIs, and developer tools.">
+  <meta name="twitter:image" content="https://persian-caesar.github.io/assets/og-image.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured Data: Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Persian Caesar",
+    "alternateName": "Persian Caesar Team",
+    "url": "https://persian-caesar.github.io/",
+    "logo": "https://persian-caesar.github.io/assets/favicon.ico",
+    "description": "An independent software development team building open-source projects, bots, APIs, automation tools, and web applications.",
+    "foundingDate": "2021",
+    "sameAs": [
+      "https://github.com/Persian-Caesar"
+    ],
+    "knowsAbout": [
+      "Software Development",
+      "Open Source Software",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Discord Bots",
+      "Telegram Bots",
+      "API Development",
+      "Web Development",
+      "Automation"
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: Website -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Persian Caesar",
+    "url": "https://persian-caesar.github.io/",
+    "inLanguage": "en"
+  }
+  </script>
+
+  <style>
     :root {
-      --neon-gold: #fad815;
-      /* Main golden-yellow */
-      --neon-glow-light: rgba(250, 216, 21, 0.712);
-      /* Lighter glow for text */
-      --neon-glow-heavy: rgba(250, 196, 21, 0.3);
-      /* Wider, subtle glow for boxes */
-      --bg-dark: #151515;
-      /* Deep dark background for neon contrast */
-      --bg-glass: rgba(24, 24, 24, 0.4);
-      /* Transparent background for glassmorphism cards */
-      --border-color: rgba(250, 204, 21, 0.3);
-      /* Neon border color */
-      --text-primary: #f1f5f9;
-      /* Main body text */
-      --text-secondary: #aaa;
-      /* Faded text (e.g., footer) */
+      --gold: #fad815;
+      --gold-light: #ffe96b;
+      --gold-glow: rgba(250, 216, 21, .22);
+      --bg: #0c0c0c;
+      --surface: #151515;
+      --surface-light: #1b1b1b;
+      --text: #f5f5f5;
+      --muted: #a1a1aa;
+      --border: rgba(250, 216, 21, .16);
+      --radius: 16px;
+      --max-width: 1120px;
     }
 
-    /* --- Global Resets & Base Styles --- */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
     body {
-      font-family: 'Vazirmatn', sans-serif;
-      /* Dark radial gradient for depth */
-      background: radial-gradient(circle at 50% 90%, var(--bg-dark), #0d0d0d);
-      color: var(--text-primary);
-      line-height: 1.8;
-      padding: 2rem;
-    }
-
-    /* --- Keyframe Animation for Neon Glow --- */
-    @keyframes subtle-glow {
-      from {
-        text-shadow:
-          0 0 10px var(--neon-glow-heavy),
-          0 0 20px var(--neon-glow-heavy);
-      }
-
-      to {
-        text-shadow:
-          0 0 20px var(--neon-glow-light),
-          0 0 30px var(--neon-glow-light);
-      }
-    }
-
-    /* --- Header & Title Styling --- */
-    header {
-      text-align: center;
-      margin-bottom: 3rem;
-      /* Increased margin */
-    }
-
-    header h1 {
-      font-size: 2.5rem;
-      /* Larger title */
-      color: var(--neon-gold);
-      /* Apply animation for a living neon effect */
-      animation: subtle-glow 2.5s infinite alternate ease-in-out;
-    }
-
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-      margin-top: 0.5rem;
-    }
-
-    /* --- Section & Card Styling (Glassmorphism + Neon) --- */
-    section {
-      max-width: 900px;
-      margin: 2rem auto;
-      background: var(--bg-glass);
-      /* Semi-transparent glass background */
-      padding: 2rem;
-      border-radius: 16px;
-      border: 1px solid var(--border-color);
-      /* Subtle neon border */
-      box-shadow: 0 0 20px var(--neon-glow-heavy);
-      /* Soft glow from the container */
-      backdrop-filter: blur(10px);
-      /* The glass effect */
-    }
-
-    /* --- Typography (Headings, Links) --- */
-    h2 {
-      color: var(--neon-gold);
-      /* Modern bottom border instead of side border */
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.5rem;
-      /* Subtle glow for section titles */
-      text-shadow: 0 0 5px var(--neon-glow-heavy);
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(250,216,21,.07), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
     a {
-      color: var(--neon-gold);
+      color: var(--gold);
       text-decoration: none;
-      font-weight: 600;
-      /* Bolder links */
-      transition: color 0.3s, text-shadow 0.3s;
+      transition: .25s ease;
     }
 
     a:hover {
-      color: #fff;
-      /* Brighten link color and add strong glow on hover */
-      text-shadow:
-        0 0 5px var(--neon-glow-light),
-        0 0 10px var(--neon-glow-light);
+      color: white;
     }
 
-    /* --- Project List Styling --- */
-    .projects ul {
-      list-style: none;
-      margin-top: 1rem;
+    button {
+      font: inherit;
     }
 
-    .projects li {
-      margin-bottom: 1rem;
-      background: rgba(151, 151, 151, 0.05);
-      padding: 1rem;
-      border-radius: 10px;
-      /* Neon accent border on the right */
-      border-right: 3px solid var(--neon-gold);
-      transition: background 0.3s, transform 0.3s;
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
     }
 
-    .projects li:hover {
-      background: rgba(250, 204, 21, 0.1);
-      /* Slight lift effect */
-      transform: translateX(5px);
+    .muted {
+      color: var(--muted);
     }
 
-    /* --- Team Member Card Styling --- */
-    .member {
-      margin-top: 1rem;
-      padding: 1rem;
-      border-radius: 10px;
-      background: rgba(52, 52, 52, 0.1);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      transition: all 0.3s ease;
+    .gold {
+      color: var(--gold);
     }
 
-    .member:hover {
-      background: rgba(250, 204, 21, 0.05);
-      border-color: var(--border-color);
-      box-shadow: 0 0 10px var(--neon-glow-heavy);
+    .section {
+      padding: 85px 0;
     }
 
-    /* --- Footer Styling --- */
-    footer {
+    .section-heading {
       text-align: center;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      /* Separator line */
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-secondary);
-      font-size: 0.9rem;
+      max-width: 700px;
+      margin: 0 auto 45px;
     }
 
-    /* --- GitHub Repo List Grid --- */
-    .repo-list {
+    .section-heading .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: .75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12,12,12,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 600;
+      color: #bdbdbd;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-github {
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 9px;
+      color: var(--gold) !important;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding: 110px 0 100px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: rgba(250,216,21,.05);
+      padding: 8px 16px;
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      text-shadow: 0 0 30px var(--gold-glow);
+    }
+
+    .hero-description {
+      max-width: 680px;
+      margin: 0 auto 35px;
+      color: #b4b4b4;
+      font-size: clamp(.95rem, 2vw, 1.1rem);
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-size: .87rem;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #101010;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      color: #101010;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px var(--gold-glow);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.16);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* Stats */
+
+    .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.5rem;
-      /* Increased gap */
-      margin-top: 1rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: -35px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 13px;
+      padding: 23px 15px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      color: var(--gold);
+      line-height: 1.3;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .about-content,
+    .about-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .about-content h3,
+    .about-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .about-content p {
+      color: #b4b4b4;
+      font-size: .94rem;
+      margin-bottom: 14px;
+    }
+
+    .about-card {
+      border-color: var(--border);
+      background: linear-gradient(145deg, rgba(250,216,21,.07), var(--surface));
+    }
+
+    .about-card ul {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .about-card li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      color: #c5c5c5;
+      font-size: .9rem;
+    }
+
+    .about-card li::before {
+      content: '✦';
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    /* Services */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 27px;
+      border-radius: var(--radius);
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--border);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: rgba(250,216,21,.09);
+      color: var(--gold);
+      border-radius: 12px;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.03rem;
+      margin-bottom: 9px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    /* Timeline */
+
+    .timeline {
+      max-width: 780px;
+      margin: auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 38px;
+      padding-bottom: 32px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 13px var(--gold-glow);
+    }
+
+    .timeline-year {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: 1px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.05rem;
+      margin: 5px 0;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
     .repo-card {
-      background: linear-gradient(145deg, rgba(255, 207, 15, 0.02), rgba(0, 0, 0, 0.173));
-      border: 1px solid var(--border-color);
-      padding: 1.25rem;
-      /* Increased padding */
-      border-radius: 12px;
-      transition: all 0.3s ease;
+      background: linear-gradient(145deg, #191919, #111);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      transition: .3s;
     }
 
-    /* --- GitHub Card Hover Effect (Main Neon Effect) --- */
     .repo-card:hover {
-      /* Lift and scale effect */
-      transform: translateY(-5px) scale(1.02);
-      /* Strong neon glow on hover */
-      box-shadow:
-        0 0 15px var(--neon-glow-light),
-        0 0 30px var(--neon-glow-heavy);
-      border-color: var(--neon-gold);
-      /* Brighter border */
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 35px rgba(250,216,21,.09);
     }
 
     .repo-card h3 {
-      color: var(--neon-gold);
-      font-size: 1.15rem;
-      /* Slightly larger */
-      margin-bottom: 0.5rem;
-      text-shadow: 0 0 4px var(--neon-glow-heavy);
+      font-size: 1rem;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-card h3 a {
+      color: var(--gold);
     }
 
     .repo-card p {
-      font-size: 0.9rem;
-      color: #ddd;
-      opacity: 0.9;
-      margin-bottom: 0.5rem;
-      min-height: 40px;
-      /* Ensure cards have similar height */
+      font-size: .84rem;
+      color: #aaa;
+      line-height: 1.8;
+      flex: 1;
     }
 
-    .repo-meta {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+    .repo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
 
-    /* --- Utility Classes --- */
-    .rtl {
-      direction: rtl;
+    .repo-language {
+      color: #ccc;
+      font-size: .72rem;
+      background: rgba(255,255,255,.06);
+      padding: 4px 9px;
+      border-radius: 20px;
     }
 
-    .ltr {
-      direction: ltr;
+    .repo-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: .73rem;
     }
 
-    .text-center {
+    .repo-loading {
+      grid-column: 1 / -1;
       text-align: center;
+      padding: 45px;
+      color: var(--muted);
+    }
+
+    .repo-more {
+      display: block;
+      width: fit-content;
+      margin: 35px auto 0;
+    }
+
+    /* Client Work */
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 25px;
+      border-radius: 13px;
+    }
+
+    .work-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.05rem;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      font-size: .87rem;
+      margin-bottom: 14px;
+    }
+
+    .work-card a {
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    /* Team */
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .member {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .member:hover {
+      border-color: var(--border);
+      transform: translateY(-5px);
+    }
+
+    .member img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      padding: 3px;
+      margin-bottom: 14px;
+      background: var(--surface-light);
+    }
+
+    .member h3 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .member .role {
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .member p {
+      color: var(--muted);
+      font-size: .8rem;
+      min-height: 45px;
+      margin-bottom: 15px;
+    }
+
+    .member-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .team-notice {
+      text-align: center;
+      color: var(--muted);
+      font-size: .75rem;
+      margin-top: 25px;
+    }
+
+    /* Contact */
+
+    .contact-box {
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+      padding: 55px 25px;
+      background: linear-gradient(145deg, rgba(250,216,21,.08), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      margin-bottom: 13px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 25px;
+      font-size: .9rem;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      font-size: .8rem;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: .72rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: min(100% - 28px, var(--max-width));
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: 13px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        justify-content: flex-start;
+      }
+
+      .nav-links li {
+        white-space: nowrap;
+      }
+
+      .nav-github {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 90px 0 75px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 0;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .team-grid,
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <h1>Persian Caesar Team</h1>
-    <p>قدرت تکنولوژی ایرانی، برای مردم ایران</p>
-  </header>
 
-  <section>
-    <h2>📜 داستان پیدایش تیم</h2>
-    <p>
-      در سال ۲۰۲۱ من <strong>Sobhan-SRZA</strong> ملقب به <strong>mr.sinre</strong> بعد از شروع برنامه‌نویسی و آغاز
-      پروژه <strong>DJ Boy</strong> تصمیم گرفتم تیمی ایرانی بسازم که روزی نماد قدرت تکنولوژی جهان باشه.
-      ایده از قهرمان وطن‌پرست «سزار روس» الهام گرفته شد و از همین‌جا نام <strong>Sizar Team</strong> شکل گرفت.
-    </p>
-    <p>
-      اولین پروژه رسمی تیم، ربات دیسکورد <strong>DJ Boy</strong> بود — پلیری برای پخش موسیقی با قابلیت مدیریت از طریق
-      پنل اختصاصی.
-      <a href="https://github.com/Persian-Caesar/DJ-Boy" target="_blank">مشاهده در GitHub</a>
-    </p>
-    <p>
-      سپس پروژه <strong>All For One Bot</strong> با نام مستعار <em>Ordak Farangi</em> منتشر شد؛
-      رباتی چندمنظوره برای مدیریت، سرگرمی و ابزارهای دیسکورد.
-      <a href="https://github.com/Persian-Caesar/All-For-One-Bot" target="_blank">مشاهده در GitHub</a>
-    </p>
-    <p>
-      بعد از انجام پروژه <strong>اردک فرنگی</strong> و رسوندنش به حد قابل قبولی در سال ۲۰۲۲، تصمیم گرفتم اسم تیم رو
-      ایرانی‌تر بکنم. با الهام از نقشهٔ ایران که شبیه گربه هست و با ترکیب ایدهٔ «سزار روس»، نام <strong>Persian
-        Caesar</strong> شکل گرفت.
-    </p>
-    <p>
-      در اوایل تا سال ۲۰۲۴، اسم تیم به‌اشتباه <strong>Persian Cezar</strong> نوشته می‌شد، اما بعد به‌صورت رسمی به
-      <strong>Persian Caesar</strong> تغییر کرد.
-    </p>
-    <p>
-      ایده‌های زیادی برای طراحی لوگو وجود داشت، اما الهام اصلی از لوگوی گیت‌هاب گرفته شد — جایی که از نماد گربه استفاده
-      شده. قرار بر این است که لوگوی تیم نیز گربه‌ای باشد که نماد ایران را در خود دارد.
-    </p>
-    <p>
-      در سال ۲۰۲۲ پروژه <strong>Ticker Boy</strong> آغاز شد و نسخهٔ نهایی آن در سال ۲۰۲۳ منتشر گردید.
-      سیستمی کامل برای تیکت پشتیبانی با داشبورد و مدیریت ساده.
-      <a href="https://github.com/Persian-Caesar/Ticker-Boy" target="_blank">مشاهده در GitHub</a>
-    </p>
-  </section>
+  <!-- Navigation -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Persian Caesar homepage">
+        <img src="assets/favicon.ico" alt="Persian Caesar logo">
+        <span>Persian <span class="gold">Caesar</span></span>
+      </a>
 
-  <section>
-    <h2>👥 اعضای تیم</h2>
-    <div class="member">
-      <a href="https://srza.ir" target="_blank"><strong>Sobhan-SRZA (mr.sinre)</strong></a><br>
-      بنیان‌گذار، توسعه‌دهندهٔ فول‌استک و خالق پروژه‌های اصلی تیم.
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Expertise</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+
+      <a class="nav-github" href="https://github.com/Persian-Caesar" target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
     </div>
-    <div class="member">
-      <a href="https://github.com/xsoltanx" target="_blank"><strong>Amir</strong></a><br>
-      برنامه‌نویس پایتون تیم، عضو از سال 2021 و شروع فعالیت از سال 2025، مشارکت در پروژه‌های مشتریان تیم.
-    </div>
-    <div class="member">
-      <a href="http://xo-aria.github.io/" target="_blank"><strong>Arya</strong></a><br>
-      توسعه‌دهندهٔ فول‌استک PHP، عضو از سال 2024 و مسئول پروژه‌های زیرمجموعهٔ <a href="https://hycom.ir"
-        target="_blank"><strong>HyCom</strong></a>.
-    </div>
-  </section>
+  </nav>
 
-  <section class="projects">
-    <h2>🚀 پروژه‌های رسمی تیم</h2>
-    <ul>
-      <li>
-        <a href="https://www.npmjs.com/package/aparat.js" target="_blank"><strong>aparat.js</strong></a> — پکیج ارتباط
-        با آپارات به‌صورت Node.js، در حال توسعه مداوم.
-      </li>
-      <li>
-        پروژه طراحی وب‌سایت برای <a href="https://a-o-v.ir" target="_blank"><strong>شرکت آرتا عمران ورق</strong></a> ✅
-      </li>
-      <li>
-        ربات دیسکورد برای پلتفرم <a href="https://daramet.com/" target="_blank"><strong>دارمت</strong></a> با مدیریت تیم
-        <a href="https://awizhe.com/" target="_blank"><strong>آویژه</strong></a> ⚙️
-      </li>
-    </ul>
-  </section>
+  <main>
 
-  <section>
-    <h2>💾 نمایش پروژه‌های GitHub</h2>
-    <div id="repo-container" class="repo-list">
-      <p>در حال دریافت اطلاعات از GitHub...</p>
+    <!-- Hero -->
+    <header class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-label">INDEPENDENT SOFTWARE DEVELOPMENT TEAM</div>
+
+        <h1>
+          Building Software.<br>
+          <span>Creating Possibilities.</span>
+        </h1>
+
+        <p class="hero-description">
+          Persian Caesar is an independent software development team focused on
+          creating practical software, open-source tools, automation systems,
+          bots, APIs, and modern digital experiences.
+          We believe great software starts with curiosity, collaboration,
+          and the courage to build something useful.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Our Projects ↗</a>
+          <a href="https://github.com/Persian-Caesar" class="btn btn-outline"
+             target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Statistics -->
+    <div class="container stats" aria-label="Team statistics">
+      <div class="stat">
+        <strong>2021</strong>
+        <span>Founded</span>
+      </div>
+
+      <div class="stat">
+        <strong id="repo-count">—</strong>
+        <span>Public Repositories</span>
+      </div>
+
+      <div class="stat">
+        <strong id="total-stars">—</strong>
+        <span>GitHub Stars</span>
+      </div>
+
+      <div class="stat">
+        <strong id="total-forks">—</strong>
+        <span>GitHub Forks</span>
+      </div>
     </div>
-  </section>
 
-  <footer class="ltr">
-    © <strong>2021–2026 Persian Caesar Team</strong> — All Rights Reserved.
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">WHO WE ARE</span>
+          <h2>About <span class="gold">Persian Caesar</span></h2>
+          <p>
+            A development initiative built around creativity, engineering,
+            and open-source collaboration.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-content">
+            <h3>Our Story and Vision</h3>
+
+            <p>
+              Persian Caesar began in 2021 as a personal software development
+              initiative led by Sobhan Rasoulzadeh Asl, known online as
+              Sobhan-SRZA and Mr. Sinre.
+            </p>
+
+            <p>
+              What started with Discord bot development gradually evolved into
+              a broader collection of software projects, developer utilities,
+              APIs, automation systems, and web applications.
+            </p>
+
+            <p>
+              Our early projects, including DJ Boy and All For One Bot,
+              helped establish the foundation of the team. In 2022, the
+              initiative adopted the name Persian Caesar to build a more
+              recognizable identity connected to its Iranian roots.
+            </p>
+
+            <p>
+              Today, Persian Caesar brings together developers and collaborators
+              who work on independent products, client projects, and
+              open-source software.
+            </p>
+          </article>
+
+          <aside class="about-card">
+            <h3>What We Believe In</h3>
+
+            <ul>
+              <li>Practical and reliable software</li>
+              <li>Open-source development</li>
+              <li>Continuous learning and improvement</li>
+              <li>Maintainable and scalable architecture</li>
+              <li>Creative problem-solving</li>
+              <li>Collaboration without boundaries</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expertise -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">WHAT WE DO</span>
+          <h2>Our Areas of <span class="gold">Expertise</span></h2>
+          <p>
+            From automation to full-stack applications, we explore
+            technologies that solve real-world problems.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Bot Development</h3>
+            <p>
+              Custom Discord and Telegram bots, moderation systems,
+              ticket management, music streaming, and community automation.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌨</div>
+            <h3>Web Development</h3>
+            <p>
+              Modern websites, interactive web applications, dashboards,
+              and responsive user interfaces.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌁</div>
+            <h3>API Development</h3>
+            <p>
+              REST APIs, third-party integrations, reusable libraries,
+              and backend services.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚙</div>
+            <h3>Automation</h3>
+            <p>
+              Automated workflows, event-driven systems, integrations,
+              and tools designed to simplify repetitive tasks.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Open Source</h3>
+            <p>
+              Developer-focused packages, reusable components,
+              community projects, and publicly accessible code.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">◇</div>
+            <h3>Software Engineering</h3>
+            <p>
+              Existing codebase improvements, debugging, refactoring,
+              architecture improvements, and technical solutions.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="section" id="history">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">OUR JOURNEY</span>
+          <h2>The Story Behind <span class="gold">The Team</span></h2>
+          <p>
+            From the first Discord bot to a growing software ecosystem.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <article class="timeline-item">
+            <span class="timeline-year">2021</span>
+            <h3>The Beginning — DJ Boy</h3>
+            <p>
+              The first development activities began with DJ Boy,
+              a Discord music bot. The original Sizar Team concept
+              was formed around this project.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">2021 – 2022</span>
+            <h3>All For One Bot</h3>
+            <p>
+              The development of All For One Bot, also known as
+              Ordak Farangi, expanded the team's experience in
+              Discord automation, moderation, and community tools.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">2022</span>
+            <h3>Persian Caesar Identity</h3>
+            <p>
+              The team adopted the name Persian Caesar, establishing
+              a distinct identity inspired by Iranian culture.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">2022 – 2023</span>
+            <h3>Ticker Boy</h3>
+            <p>
+              Ticker Boy evolved into an advanced Discord support
+              ticket system featuring configurable workflows,
+              commands, and a management dashboard.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">2024 – 2025</span>
+            <h3>Expanding the Ecosystem</h3>
+            <p>
+              The team expanded into TypeScript-based projects,
+              reusable packages, APIs, radio streaming bots,
+              and web development.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-year">2026</span>
+            <h3>A Broader Development Direction</h3>
+            <p>
+              Persian Caesar continues to develop and maintain
+              open-source software, developer tools, integrations,
+              and independent software projects.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">OUR WORK</span>
+          <h2>Featured <span class="gold">Projects</span></h2>
+          <p>
+            Selected projects from the Persian Caesar ecosystem,
+            including developer tools, bots, libraries, and applications.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="featured-projects">
+          <p class="repo-loading">Loading projects from GitHub...</p>
+        </div>
+
+        <a href="https://github.com/orgs/Persian-Caesar/repositories"
+           class="btn btn-outline repo-more"
+           target="_blank" rel="noopener noreferrer">
+          Explore All Repositories ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Client Work -->
+    <section class="section" id="client-work">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">SELECTED COLLABORATIONS</span>
+          <h2>Client & <span class="gold">Partner Work</span></h2>
+          <p>
+            Selected examples of development and delivery beyond
+            our public open-source repositories.
+          </p>
+        </div>
+
+        <div class="work-grid">
+
+          <article class="work-card">
+            <h3>Arta Omran Varaq</h3>
+            <p>
+              Website design and development for a company operating
+              in the construction and sheet metal industry.
+            </p>
+            <a href="https://a-o-v.ir" target="_blank" rel="noopener noreferrer">
+              Visit Website ↗
+            </a>
+          </article>
+
+          <article class="work-card">
+            <h3>Daramet Discord Integration</h3>
+            <p>
+              Discord bot development for the Daramet platform,
+              in collaboration with the Awizhe team.
+            </p>
+            <a href="https://daramet.com" target="_blank" rel="noopener noreferrer">
+              Daramet ↗
+            </a>
+            <span class="muted"> · </span>
+            <a href="https://awizhe.com" target="_blank" rel="noopener noreferrer">
+              Awizhe ↗
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">THE PEOPLE BEHIND THE CODE</span>
+          <h2>Meet Our <span class="gold">Team</span></h2>
+          <p>
+            Developers and collaborators contributing to the
+            Persian Caesar ecosystem.
+          </p>
+        </div>
+
+        <div class="team-grid" id="team-container">
+
+          <!-- Founder -->
+          <article class="member">
+            <img
+              src="https://github.com/Sobhan-SRZA.png"
+              alt="Sobhan Rasoulzadeh Asl GitHub profile picture"
+              loading="lazy"
+            >
+
+            <h3>Sobhan-SRZA</h3>
+            <div class="role">Founder & Lead Developer</div>
+
+            <p>
+              Software developer focused on backend systems,
+              web applications, bots, APIs, and open-source projects.
+            </p>
+
+            <div class="member-links">
+              <a href="https://github.com/Sobhan-SRZA"
+                 target="_blank" rel="noopener noreferrer">GitHub</a>
+
+              <a href="https://srza.ir"
+                 target="_blank" rel="noopener noreferrer">Website</a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="team-notice">
+          Additional members are retrieved from GitHub's public
+          organization membership list. Personal websites are
+          displayed only when provided in their GitHub profiles.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Have an Idea? <span class="gold">Let's Build It.</span></h2>
+
+          <p>
+            We are always interested in meaningful projects,
+            open-source collaboration, and opportunities to
+            build useful software.
+          </p>
+
+          <a href="https://github.com/Persian-Caesar"
+             class="btn btn-primary"
+             target="_blank" rel="noopener noreferrer">
+            Connect on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <p>
+        © <strong>2021–<span id="current-year">2026</span> Persian Caesar</strong>.
+        All rights reserved.
+      </p>
+
+      <div class="footer-links">
+        <a href="https://github.com/Persian-Caesar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // --- JavaScript for fetching GitHub repos (No changes made here) ---
-    const repoContainer = document.getElementById("repo-container");
-    const username = "Persian-Caesar";
-    document.addEventListener("DOMContentLoaded", async () => {
+    "use strict";
 
+    const GITHUB_API = "https://api.github.com";
+    const ORGANIZATION = "Persian-Caesar";
+
+    const projectsContainer = document.getElementById("featured-projects");
+    const teamContainer = document.getElementById("team-container");
+
+    // Curated projects.
+    // Descriptions are editorial summaries; statistics and
+    // repository metadata are retrieved from GitHub.
+
+    const FEATURED_PROJECTS = [
+      {
+        owner: "Persian-Caesar",
+        name: "All-For-One-Bot",
+        description:
+          "A multifunctional Discord bot combining music playback, moderation, server management, and community utilities."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "Ticker-Boy",
+        description:
+          "An advanced Discord ticket management system with configurable workflows, commands, and a management dashboard."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "Padio",
+        description:
+          "A TypeScript-powered Discord radio bot designed for high-quality online radio streaming and voice-channel experiences."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "DJ-Boy",
+        description:
+          "A Discord music player featuring custom voice-channel functionality and music playback management."
+      },
+      {
+        owner: "aparatjs",
+        name: "aparat.js",
+        description:
+          "A Node.js and TypeScript package providing programmatic access to Aparat platform services."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "Liquid-Glass",
+        description:
+          "A React component project exploring liquid glass and modern glassmorphism visual effects."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "chatbot",
+        description:
+          "A lightweight TypeScript chatbot engine with conversational memory, Persian language features, and extensible responses."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "hycom-api",
+        description:
+          "A TypeScript library designed to simplify integration with the HyCom API services."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "snowflake-id",
+        description:
+          "A TypeScript Snowflake ID generator for creating unique, distributed identifiers."
+      },
+      {
+        owner: "Persian-Caesar",
+        name: "discord-player",
+        description:
+          "A custom Discord music player package maintained within the Persian Caesar ecosystem."
+      }
+    ];
+
+    // Safe GitHub API request.
+
+    async function githubFetch(path) {
+      const response = await fetch(`${GITHUB_API}${path}`, {
+        headers: {
+          "Accept": "application/vnd.github+json"
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `GitHub API error: ${response.status} (${path})`
+        );
+      }
+
+      return response.json();
+    }
+
+    // Create external links safely.
+
+    function createLink(url, label) {
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = label;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    }
+
+    // Format large numbers.
+
+    function formatNumber(number) {
+      return new Intl.NumberFormat("en-US", {
+        notation: number >= 1000 ? "compact" : "standard",
+        maximumFractionDigits: 1
+      }).format(number || 0);
+    }
+
+    // Render a project card.
+
+    function createProjectCard(project, repo) {
+      const card = document.createElement("article");
+      card.className = "repo-card";
+
+      const top = document.createElement("div");
+      top.className = "repo-top";
+
+      const language = document.createElement("span");
+      language.className = "repo-language";
+      language.textContent = repo.language || "Open Source";
+
+      const visibility = document.createElement("span");
+      visibility.className = "repo-language";
+      visibility.textContent = repo.archived ? "Archived" : "Public";
+
+      top.append(language, visibility);
+
+      const heading = document.createElement("h3");
+      heading.appendChild(
+        createLink(repo.html_url, project.name)
+      );
+
+      const description = document.createElement("p");
+      description.textContent =
+        project.description || repo.description || "Open-source software project.";
+
+      const stats = document.createElement("div");
+      stats.className = "repo-stats";
+
+      const stars = document.createElement("span");
+      stars.textContent = `★ ${formatNumber(repo.stargazers_count)}`;
+
+      const forks = document.createElement("span");
+      forks.textContent = `⑂ ${formatNumber(repo.forks_count)}`;
+
+      const updated = document.createElement("span");
+      updated.textContent =
+        `Updated ${new Date(repo.updated_at).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short"
+        })}`;
+
+      stats.append(stars, forks, updated);
+
+      card.append(top, heading, description, stats);
+
+      return card;
+    }
+
+    // Load featured projects.
+
+    async function loadProjects() {
       try {
-        const projects_res = await fetch(`https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/projects.json`)
-        const git_res = await fetch(`https://api.github.com/users/${username}/repos`)
-        const git_repos = await git_res.json()
-        const all_repos = await projects_res.json()
-        const repos = all_repos.filter(a => a.organization === "Persian-Caesar");
-        repoContainer.innerHTML = "";
-        repos.forEach(repo => {
-          const git_repo = git_repos.find(a => a.name.toLowerCase() == repo.name.toLowerCase())
-          const card = document.createElement("div");
-          card.className = "repo-card";
-          card.innerHTML = `
-            <h3 class="text-center"><a href="https://github.com/${username}/${repo.name}" target="_blank">${repo.name}</a></h3>
-            <p>${repo.description_fa ? repo.description_fa : "بدون توضیحات"}</p>
-            <div class="repo-meta ltr text-center">
-              ⭐ ${repo.stars} | 🍴 ${repo.forks}${git_repo ? ` | 🕓 ${new Date(git_repo.updated_at).toLocaleDateString('fa-IR')}` : ""}
-            </div>
-            `;
-          repoContainer.appendChild(card);
+        const results = await Promise.allSettled(
+          FEATURED_PROJECTS.map(async project => {
+            const repo = await githubFetch(
+              `/repos/${project.owner}/${project.name}`
+            );
+
+            return { project, repo };
+          })
+        );
+
+        projectsContainer.replaceChildren();
+
+        let displayed = 0;
+
+        results.forEach(result => {
+          if (result.status !== "fulfilled") return;
+
+          const { project, repo } = result.value;
+
+          if (repo.private) return;
+
+          projectsContainer.appendChild(
+            createProjectCard(project, repo)
+          );
+
+          displayed++;
         });
 
+        if (!displayed) {
+          projectsContainer.textContent =
+            "Unable to load public projects. Please visit our GitHub organization.";
+        }
+
+      } catch (error) {
+        console.error("Project loading failed:", error);
+
+        projectsContainer.textContent =
+          "Unable to load projects. Please visit our GitHub organization.";
+      }
+    }
+
+    // Load organization statistics.
+
+    async function loadOrganizationStats() {
+      try {
+        const repos = await githubFetch(
+          `/orgs/${ORGANIZATION}/repos?per_page=100&sort=updated&type=public`
+        );
+
+        const publicRepos = repos.filter(repo => !repo.fork);
+
+        const totalStars = publicRepos.reduce(
+          (sum, repo) => sum + repo.stargazers_count,
+          0
+        );
+
+        const totalForks = publicRepos.reduce(
+          (sum, repo) => sum + repo.forks_count,
+          0
+        );
+
+        document.getElementById("repo-count").textContent =
+          formatNumber(publicRepos.length);
+
+        document.getElementById("total-stars").textContent =
+          formatNumber(totalStars);
+
+        document.getElementById("total-forks").textContent =
+          formatNumber(totalForks);
+
+      } catch (error) {
+        console.error("Statistics loading failed:", error);
+
+        document.getElementById("repo-count").textContent = "—";
+        document.getElementById("total-stars").textContent = "—";
+        document.getElementById("total-forks").textContent = "—";
+      }
+    }
+
+    // Create a team member card.
+
+    function createMemberCard(user, isFounder = false) {
+      const card = document.createElement("article");
+      card.className = "member";
+
+      const avatar = document.createElement("img");
+      avatar.src = user.avatar_url;
+      avatar.alt = `${user.login} GitHub profile picture`;
+      avatar.loading = "lazy";
+      avatar.referrerPolicy = "no-referrer";
+
+      const heading = document.createElement("h3");
+      heading.textContent = user.name || user.login;
+
+      const role = document.createElement("div");
+      role.className = "role";
+      role.textContent = isFounder
+        ? "Founder & Lead Developer"
+        : "GitHub Organization Member";
+
+      const bio = document.createElement("p");
+      bio.textContent = isFounder
+        ? "Software developer focused on backend systems, web applications, bots, APIs, and open-source projects."
+        : (user.bio || "Developer and contributor to the Persian Caesar ecosystem.");
+
+      const links = document.createElement("div");
+      links.className = "member-links";
+
+      links.appendChild(
+        createLink(user.html_url, "GitHub")
+      );
+
+      // GitHub profile's website field is named "blog".
+      // Never generate an external website link if it is missing.
+
+      if (user.blog && user.blog.trim()) {
+        try {
+          const website = new URL(
+            user.blog.startsWith("http")
+              ? user.blog
+              : `https://${user.blog}`
+          );
+
+          if (
+            website.protocol === "https:" ||
+            website.protocol === "http:"
+          ) {
+            links.appendChild(
+              createLink(website.href, "Website")
+            );
+          }
+        } catch (error) {
+          console.warn("Invalid profile website:", user.login);
+        }
       }
 
-      catch {
-        repoContainer.innerHTML = "<p style='color:#f87171;'>خطا در دریافت داده از GitHub</p>";
+      card.append(avatar, heading, role, bio, links);
+
+      return card;
+    }
+
+    // Load publicly listed organization members.
+    // Private GitHub memberships cannot be retrieved by this endpoint.
+
+    async function loadTeam() {
+      try {
+        const members = await githubFetch(
+          `/orgs/${ORGANIZATION}/public_members?per_page=100`
+        );
+
+        const uniqueMembers = members.filter(
+          user => user.login.toLowerCase() !== "sobhan-srza"
+        );
+
+        const profiles = await Promise.allSettled(
+          uniqueMembers.map(member =>
+            githubFetch(`/users/${encodeURIComponent(member.login)}`)
+          )
+        );
+
+        profiles.forEach(result => {
+          if (result.status !== "fulfilled") return;
+
+          teamContainer.appendChild(
+            createMemberCard(result.value)
+          );
+        });
+
+        if (uniqueMembers.length === 0) {
+          const message = document.createElement("p");
+          message.className = "team-notice";
+          message.style.gridColumn = "1 / -1";
+          message.textContent =
+            "No additional publicly listed organization members were found.";
+          teamContainer.appendChild(message);
+        }
+
+      } catch (error) {
+        console.error("Team loading failed:", error);
+
+        const message = document.createElement("p");
+        message.className = "team-notice";
+        message.style.gridColumn = "1 / -1";
+        message.textContent =
+          "Unable to retrieve public team members from GitHub.";
+
+        teamContainer.appendChild(message);
       }
-    })
+    }
+
+    // Initialize.
+
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    Promise.allSettled([
+      loadProjects(),
+      loadOrganizationStats(),
+      loadTeam()
+    ]);
   </script>
-</body>
 
+</body>
 </html>

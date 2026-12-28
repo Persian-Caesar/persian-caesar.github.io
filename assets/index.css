@@ -603,12 +603,12 @@ button {
 .member-placeholder {
     width: 112px;
     height: 112px;
-    border-radius: 50%;
+    border-radius: 16px;
     object-fit: cover;
-    border: 3px solid var(--gold);
+    border: 2px solid var(--gold);
     padding: 3px;
     background: var(--surface-light);
-    box-shadow: 0 0 0 6px rgba(250, 216, 21, .08), 0 8px 24px rgba(0, 0, 0, .35);
+    box-shadow: 0 0 0 5px rgba(250, 216, 21, .08), 0 8px 24px rgba(0, 0, 0, .35);
 }
 
 .member-placeholder {
@@ -622,22 +622,37 @@ button {
 
 .member h3 {
     font-size: 1.05rem;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
     overflow-wrap: anywhere;
     letter-spacing: -.2px;
 }
 
 .member .role {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
     color: #101010;
     background: var(--gold);
-    font-size: .72rem;
+    font-size: .7rem;
     font-weight: 800;
-    letter-spacing: .4px;
+    letter-spacing: .35px;
     text-transform: uppercase;
-    padding: 5px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
     margin-bottom: 14px;
+    line-height: 1.2;
+}
+
+.member .role .role-sep {
+    opacity: .7;
+    font-weight: 700;
+}
+
+.member .role .team-role,
+.member .role .job-title {
+    white-space: nowrap;
 }
 
 .member p {

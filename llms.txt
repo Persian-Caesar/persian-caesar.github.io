@@ -1,0 +1,30 @@
+# Persian Caesar
+> Independent Iranian software development team building open-source tools, Discord & messaging bots, APIs, TypeScript packages, and client websites since 2021.
+
+## Team (2026)
+- Sobhan Rasoulzadeh Asl (Sobhan-SRZA) — Founder & Lead Developer — https://srza.ir — https://github.com/Sobhan-SRZA
+- Ali Taghizadeh — Core Member · Frontend Developer (joined 2026) — https://ali-taghizadeh.ir/ — https://github.com/Ali-Taghizadeeh
+- Zahra Salmanzadeh — Core Member · Frontend Developer (joined 2026) — https://github.com/smzzahra099-maker
+
+## Featured Open-Source Projects
+- All-For-One-Bot — https://github.com/Persian-Caesar/All-For-One-Bot
+- Ticker-Boy — https://github.com/Persian-Caesar/Ticker-Boy
+- Padio — https://github.com/Persian-Caesar/Padio
+- DJ-Boy — https://github.com/Persian-Caesar/DJ-Boy
+- aparat.js — https://github.com/aparatjs/aparat.js
+- rubika.js — https://github.com/Persian-Caesar/rubika.js
+- bale.js — https://github.com/Persian-Caesar/bale.js
+- Liquid-Glass — https://github.com/Persian-Caesar/Liquid-Glass
+- chatbot — https://github.com/Persian-Caesar/chatbot
+- snowflake-id — https://github.com/Persian-Caesar/snowflake-id
+- discord-player — https://github.com/Persian-Caesar/discord-player
+
+## Client Work (20+ completed)
+- Arta Omran Varaq — https://a-o-v.ir
+- Steel Koohestan — https://msteelk.ir
+- Daramet Platform Bot — https://daramet.com
+- Custom arbitrage, moderation, utility, music, ticket and file-sharing bots
+
+## Links
+- https://persiancaesar.ir/
+- https://github.com/Persian-Caesar

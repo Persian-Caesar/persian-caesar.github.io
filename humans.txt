@@ -1,0 +1,18 @@
+/* TEAM */
+Founder & Lead Developer: Sobhan Rasoulzadeh Asl (Sobhan-SRZA)
+Site: https://srza.ir
+GitHub: https://github.com/Sobhan-SRZA
+
+Core Frontend Developer: Ali Taghizadeh
+Site: https://ali-taghizadeh.ir/
+GitHub: https://github.com/Ali-Taghizadeeh
+Joined: 2026
+
+Core Frontend Developer: Zahra Salmanzadeh
+GitHub: https://github.com/smzzahra099-maker
+Joined: 2026
+
+/* SITE */
+Last update: 2026-12-28
+Standards: HTML5, CSS3, ES2022+
+Software: Vanilla JS, TypeScript ecosystem
